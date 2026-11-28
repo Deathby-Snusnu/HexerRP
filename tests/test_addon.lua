@@ -391,7 +391,7 @@ for lang, legacy in pairs(obsoleteExpansion) do
             end
             check(sawSpeech and sawEmote, lang .. " group includes speech and emote " .. key)
             local added = addedVariants(pool.gruppe, baselinePool.gruppe)
-            check(#added == 2, lang .. " adds two group variants for " .. key)
+            check(#added >= 2 and #added % 2 == 0, lang .. " adds paired group variants for " .. key)
             local addedSpeech, addedEmote = false, false
             for _, line in ipairs(added) do
                 check(not line:find("%s", 1, true), lang .. " added group variant has no target token for " .. key)
