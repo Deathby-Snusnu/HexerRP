@@ -1,3 +1,16 @@
+## 0.5.1: Mehrsprachiger RP-Sprachschatz, Entwicklungsentwurf
+
+Diese Erweiterung vertieft die eigenständige Rollenspielstimme für **Hexenmeister mit Dämonen, Flüchen und dunklem Ambient** in `deDE`, `enUS` und `frFR`. Die neuen `VoicesExpansion.lua`-Dateien werden nach den vorhandenen `Expansion.lua`-Texten geladen. Ihre Einträge erweitern bestehende Pools, ohne eigene Texte zu überschreiben.
+
+- Fünf Zauberschlüssel: `SUMMON_IMP`, `SUMMON_VOIDWALKER`, `CORRUPTION`, `SOULSTONE`, `FEAR`. Pro Schlüssel eine neue gesprochene Zeile und eine beschreibende `*...*`-Geste je Sprache.
+- Drei Ambient-Pools: `MURMUR`, `DEMONIC_WHISPER`, `DISTURBED`. Je zwei neue Varianten pro Pool und Sprache.
+- 16 zusätzliche Texte pro Sprache, 48 je Klassen-AddOn. Alle Formulierungen sind original; keine Liedzitate.
+- Die `*...*`-Kennzeichnung wird weiterhin vom bestehenden Klassen-Chat-Handler ausgewertet. Textpools enthalten bewusst keine Zielplatzhalter, damit ein Selbstzauber oder eine unabhängige Aktion nicht ein fremdes Ziel anspricht.
+- Keine neuen AddOn-Events, kein Zugriff auf geschützte UI-Aktionen und kein automatischer Buff-Dank.
+- Regressionstest in `tests/test_voices_expansion_20261128.py`. Vor der Freigabe den GitHub-Workflow sowie die Ingame-Ausgabe für `/say`, `/me` und Ambient prüfen.
+
+**Versionierung:** Die TOC trägt für diese Entwicklung `0.5.1`; es wurde noch kein Release erstellt. Beim späteren Merge müssen RPTextStudio und RPAddOns die neuen Dateien und den Versionsstand übernehmen.
+
 # Hexer RP
 
 ## HexerRP 0.5.0: erweiterte Flüche und Dämonenrituale
