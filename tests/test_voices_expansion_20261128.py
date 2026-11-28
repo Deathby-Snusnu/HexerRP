@@ -33,7 +33,8 @@ class ExpandedVoices(unittest.TestCase):
                 self.assertNotIn("COMBAT_LOG_EVENT_UNFILTERED", data)
                 for key in SPELLS:
                     self.assertRegex(spell_source, r"\b" + key + r"\s*=\s*\{")
-                    self.assertIn("append(root.texts." + key + ".gruppe,", data)
+                    pool = "ziel" if key == "SOULSTONE" else "gruppe"
+                    self.assertIn("append(root.texts." + key + "." + pool + ",", data)
                 for key in AMBIENT:
                     self.assertRegex(ambient_source, r"\b" + key + r"\s*=\s*\{")
                     self.assertIn("append(root.ambient." + key + ",", data)
@@ -43,7 +44,12 @@ class ExpandedVoices(unittest.TestCase):
                         voice_lines.extend(re.findall(r'"([^"]+)"', line))
                 self.assertEqual(len(voice_lines), 16)
                 self.assertEqual(len(voice_lines), len(set(voice_lines)))
-                self.assertEqual(sum(s.startswith("*") for s in voice_lines), 8)
+                self.assertEqual(sum(s.startswith("*") for s in voice_lines), 9)
+                whisper_line = next(line for line in data.splitlines()
+                                    if line.startswith("append(root.ambient.DEMONIC_WHISPER,"))
+                whispers = re.findall(r'"([^"]+)"', whisper_line)
+                self.assertEqual(len(whispers), 2)
+                self.assertTrue(all(line.startswith("*") and line.endswith("*") for line in whispers))
                 for line in voice_lines:
                     self.assertLessEqual(len(line.encode("utf-8")), 255)
                     self.assertNotIn("%s", line)

@@ -409,12 +409,14 @@ for lang, legacy in pairs(obsoleteExpansion) do
             end
             check(named >= 1 and emote, lang .. " named target speech/emote for " .. key)
             local added = addedVariants(pool.ziel, baselinePool.ziel)
-            check(#added == 2, lang .. " adds two target variants for " .. key)
+            check(#added == (key == "SOULSTONE" and 4 or 2), lang .. " adds target variants for " .. key)
             local addedSpeech, addedEmote = false, false
+            local addedNamed = 0
             for _, line in ipairs(added) do
-                check(line:find("%s", 1, true), lang .. " added target variant names its target for " .. key)
+                if line:find("%s", 1, true) then addedNamed = addedNamed + 1 end
                 if line:sub(1, 1) == "*" then addedEmote = true else addedSpeech = true end
             end
+            check(addedNamed == 2, lang .. " adds two named target variants for " .. key)
             check(addedSpeech and addedEmote, lang .. " added target speech and emote for " .. key)
         end
     end
