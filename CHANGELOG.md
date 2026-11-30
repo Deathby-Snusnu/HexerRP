@@ -13,7 +13,18 @@
 Änderungen an HexerRP. Für undatierte Einträge wird kein Datum ergänzt;
 eine unklare Versionszuordnung bleibt ausdrücklich offen.
 
-## Aktueller Quellstand: 0.5.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.5.2 (unveröffentlicht)
+
+- Ambient-Deaktivierung löscht die Vormerkung; Flush prüft zusätzlich den aktuellen Aktivierungszustand und verwirft alte Vormerkungen.
+- Explizite Ambient-Testbefehle bleiben unverändert verfügbar.
+- Regressionstests für Slash-Befehl, direkte Einstellung, erneute Aktivierung und manuelle Tests ergänzt.
+- Version `0.5.2` entspricht der TOC.
+
+## Historischer Quellstand: 0.5.1
+
+- Mehrsprachiger RP-Sprachschatz für Zauber und Ambient erweitert (PR #14).
+
+## Historischer Quellstand: 0.5.0 (unveröffentlicht)
 
 - 29 zusätzliche, eigenständige Hexer-Aktionsschlüssel in deDE/enUS/frFR, insgesamt 56 allgemeine RP-Schlüssel.
 - Dämonen- und Feuerzauber, weitere Flüche, Bannrituale und Forever-Zauber mit individuellen /say- und /me-Texten ergänzt.

@@ -1,4 +1,11 @@
-## 0.5.1: Mehrsprachiger RP-Sprachschatz, Entwicklungsentwurf
+## Aktueller Quellstand: Version `0.5.2`
+
+- `/wrp ambient off` verwirft vorgemerkte Ambient-Texte sofort.
+- Auch bei direkter Deaktivierung über Einstellungen kann kein vorgemerkter Text mehr versendet werden; ein erneutes Aktivieren startet mit leerer Vormerkung.
+- Bewusste `/wrp ambient test`-Aufrufe bleiben möglich, auch wenn automatisches Ambient deaktiviert ist.
+- Keine Änderungen an Textpools oder persönlichen Einstellungen. Ingame-Abnahme ausstehend.
+
+## Historischer Quellstand 0.5.1: Mehrsprachiger RP-Sprachschatz
 
 Diese Erweiterung vertieft die eigenständige Rollenspielstimme für **Hexenmeister mit Dämonen, Flüchen und dunklem Ambient** in `deDE`, `enUS` und `frFR`. Die neuen `VoicesExpansion.lua`-Dateien werden nach den vorhandenen `Expansion.lua`-Texten geladen. Ihre Einträge erweitern bestehende Pools, ohne eigene Texte zu überschreiben.
 
@@ -266,7 +273,7 @@ einen erfolgreichen Zauber noch einen Treffer.
 
 ## Kompatibilität
 
-Die TOC deklariert Interface `16001` und Version `0.5.0`; dies ist keine
+Die TOC deklariert Interface `16001` und Version `0.5.2`; dies ist keine
 Zusicherung für andere WoW-Clientversionen. Für Chat-Ausgaben wird
 `C_ChatInfo.SendChatMessage` vorausgesetzt. Ein Client ohne diese API wird
 mit einer Meldung abgewiesen.

@@ -209,6 +209,7 @@ local function AmbientCommand(argument)
         addon.Notify("Ambient-RP: an")
     elseif command == "off" then
         addon.db.ambientEnabled = false
+        addon.ResetAmbientTimer()
         addon.Notify("Ambient-RP: aus")
     elseif command == "test" then
         TestAmbient(value)

@@ -182,16 +182,35 @@ check(addon.db.ambientMinInterval == 30 and addon.db.ambientMaxInterval == 7200,
 client.command("ambient interval 7201 7201")
 check(addon.db.ambientMinInterval == 30 and addon.db.ambientMaxInterval == 7200,
     "out-of-range ambient interval rejected")
+check(addon.QueueAmbient("MURMUR"), "pending ambient before disable command")
+messageCount = #client.messages
 client.command("ambient off")
 check(not addon.db.ambientEnabled, "ambient can be disabled")
+check(not addon.HasPendingAmbient(), "ambient off clears pending line immediately")
+check(not addon.FlushPendingAmbient(), "disabled ambient cannot flush")
+check(#client.messages == messageCount, "disabling ambient never sends")
 client.command("ambient on")
 check(addon.db.ambientEnabled, "ambient can be enabled")
+check(not addon.HasPendingAmbient(), "re-enabling cannot revive old ambient")
+check(addon.QueueAmbient("MURMUR"), "pending ambient before direct settings change")
+addon.db.ambientEnabled = false
+check(not addon.FlushPendingAmbient(), "direct settings disable blocks pending output")
+check(not addon.HasPendingAmbient(), "disabled flush discards pending line")
+check(#client.messages == messageCount, "direct settings disable never sends")
+check(not addon.QueueAmbient("MURMUR"), "disabled ambient cannot queue")
+client.command("ambient on")
+check(addon.QueueAmbient("MURMUR"), "re-enabled ambient can queue again")
+check(addon.FlushPendingAmbient(), "new pending ambient can flush after re-enable")
+check(#client.messages == messageCount + 1, "exactly one new ambient message")
+client.command("ambient off")
 
 messageCount = #client.messages
 client.command("ambient test demonic_yell")
 check(#client.messages == messageCount + 1, "forced demonic ambient test sends")
 check(client.messages[#client.messages].channel == "YELL", "demonic yell uses YELL channel")
 check(not addon.HasPendingAmbient(), "forced ambient test does not queue a line")
+check(not addon.db.ambientEnabled, "explicit test does not enable automatic ambient")
+client.command("ambient on")
 
 client.command("chance 100")
 client.command("cooldown 0")
