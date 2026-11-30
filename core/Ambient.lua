@@ -80,6 +80,10 @@ end
 
 -- Call this only from a slash command / macro path triggered by the player.
 function addon.FlushPendingAmbient()
+    if not addon.ready or not addon.isWarlock or not addon.db or not addon.db.ambientEnabled then
+        pendingAmbientCategory = nil
+        return false
+    end
     if not pendingAmbientCategory then return false end
     if not addon.db.ambientInCombat and UnitAffectingCombat("player") then
         return false
