@@ -103,6 +103,7 @@ end
 
 local function ShowHelp()
     addon.Notify("HexerRP Befehle:")
+    addon.CommandHelp("/wrp")
     addon.Notify("/wrp help | /wrp list [racial|all] | /wrp status")
     addon.Notify("/wrp <schluessel>")
     addon.Notify("/wrp language deDE|enUS|frFR")
@@ -284,19 +285,15 @@ local function HandleCommand(message)
     command = command and command:lower() or "help"
     argument = argument or ""
 
+    if addon.HandleCommandQuery(command, argument, "/wrp") then return end
     if command == "help" or command == "?" then
         ShowHelp()
     elseif command == "list" then
         ShowDynamicList(argument:lower(), "wrp")
     elseif command == "status" then
-        addon.Notify(string.format(
-            "Chance %d%% | Cooldown %ds | Kanal %s | Sprache %s",
-            addon.db.textChance,
-            addon.db.cooldown,
-            addon.db.chatChannel,
-            addon.GetOutputLanguage()
-        ))
-        AmbientCommand("")
+        addon.CommandStatus()
+    elseif command == "debug" and argument == "" then
+        addon.CommandDebug("WARLOCK", "0.5.3")
     elseif command == "language" or command == "lang" then
         SetLanguage(argument)
     elseif command == "ambient" then
