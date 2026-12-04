@@ -2,7 +2,7 @@
 ## Title: Hexer RP
 ## Notes: Rollenspieltexte und seltenes Ambient-RP fuer Hexenmeister
 ## Author: Hannes; HexerRP adaptation
-## Version: 0.5.2
+## Version: 0.5.3
 ## SavedVariablesPerCharacter: HexerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
@@ -30,5 +30,6 @@ core\Text.lua
 core\Chat.lua
 core\Cooldown.lua
 core\Ambient.lua
+core\CommandDiagnostics.lua
 core\Commands.lua
 HexerRP.lua

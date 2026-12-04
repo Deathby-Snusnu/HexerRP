@@ -1,3 +1,8 @@
+## Aktueller Quellstand: 0.5.3 (unveröffentlicht)
+
+- Version `0.5.3` entspricht der TOC.
+- Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
+
 # Changelog
 
 ## Unreleased

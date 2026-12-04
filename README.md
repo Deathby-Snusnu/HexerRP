@@ -1,3 +1,7 @@
+## Aktueller Quellstand: Version `0.5.3`
+
+Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
+
 ## Aktueller Quellstand: Version `0.5.2`
 
 - `/wrp ambient off` verwirft vorgemerkte Ambient-Texte sofort.
