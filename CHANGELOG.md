@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.5.3 (unveröffentlicht)
+## Aktueller Quellstand: 0.5.4 (unveröffentlicht)
+
+Version `0.5.4` entspricht der TOC.
+
+- Gruppenkanal-Verfügbarkeit auch bei erzwungenem Kanal geprüft; ungültige Kanäle werden abgelehnt.
+- Dämonische Stimmen und Emote-Markierungen bleiben unverändert; Regressionstests für AUTO und Sonderkanäle.
+
+## Historischer Quellstand: 0.5.3 (unveröffentlicht)
 
 - Version `0.5.3` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
