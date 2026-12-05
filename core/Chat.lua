@@ -9,16 +9,26 @@ local _, addon = ...
 
 addon.channels = { AUTO=true, SAY=true, YELL=true, EMOTE=true, PARTY=true, RAID=true, INSTANCE_CHAT=true }
 
-function addon.GetChatChannel()
-    local channel = addon.db.chatChannel
+local function ResolveChannel(channel)
+    if not addon.channels[channel] then return nil end
+    local inInstance = type(IsInGroup) == "function" and LE_PARTY_CATEGORY_INSTANCE
+        and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)
+    local inRaid = type(IsInRaid) == "function" and IsInRaid()
+    local inGroup = type(IsInGroup) == "function" and IsInGroup()
     if channel == "AUTO" then
-        if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
-        if IsInRaid() then return "RAID" end
-        if IsInGroup() then return "PARTY" end
+        if inInstance then return "INSTANCE_CHAT" end
+        if inRaid then return "RAID" end
+        if inGroup then return "PARTY" end
         return "SAY"
     end
-    if not addon.channels[channel] then return nil end
+    if channel == "PARTY" and not inGroup
+        or channel == "RAID" and not inRaid
+        or channel == "INSTANCE_CHAT" and not inInstance then return nil end
     return channel
+end
+
+function addon.GetChatChannel()
+    return ResolveChannel(addon.db and addon.db.chatChannel)
 end
 
 local function PrepareText(text)
@@ -40,7 +50,10 @@ function addon.SendText(text, forcedChannel)
         addon.Notify("Text nicht gesendet: ungueltiges Chatformat.")
         return false
     end
-    local channel=isEmote and "EMOTE" or forcedChannel or addon.GetChatChannel()
+    local channel
+    if isEmote then channel = "EMOTE"
+    elseif forcedChannel ~= nil then channel = ResolveChannel(forcedChannel)
+    else channel = addon.GetChatChannel() end
     if not channel then return false end
     if not C_ChatInfo or type(C_ChatInfo.SendChatMessage)~="function" then
         addon.Notify("Dieser Client stellt keine unterstuetzte Chat-API bereit.")

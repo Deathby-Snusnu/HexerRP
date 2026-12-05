@@ -583,3 +583,39 @@ check(bonus.ChooseMusicText("CORRUPTION",nil,nil,"Human")==nil,
     "bonus motifs respect music off")
 
 print("PASS: " .. checks .. " checks")
+
+
+-- All configured/forced destinations must be available; demonic speech
+-- deliberately bypasses the central language ID and emotes remain /me.
+do
+    local c = newClient()
+    local app, env = c.addon, c.environment
+    local calls = 0
+    env.RPChatMod = {GetChatLanguageID=function() calls=calls+1; return 13 end}
+    for _, channel in ipairs({"PARTY","RAID","INSTANCE_CHAT"}) do
+        app.db.chatChannel = channel
+        local before = #c.messages
+        check(not app.SendText("unavailable"), "unavailable configured "..channel)
+        check(not app.SendText("unavailable",channel), "unavailable forced "..channel)
+        check(#c.messages==before, "no unavailable group chat")
+    end
+    check(not app.SendText("invalid","WHISPER"),"unsupported forced channel")
+    app.db.chatChannel = "AUTO"
+    check(app.SendText("solo"),"AUTO solo")
+    check(c.messages[#c.messages].channel=="SAY" and c.messages[#c.messages].language==13,"AUTO solo central language")
+    env.IsInGroup=function() return true end
+    env.IsInRaid=function() return true end
+    check(app.SendText("instance"),"AUTO instance")
+    check(c.messages[#c.messages].channel=="INSTANCE_CHAT" and c.messages[#c.messages].language==nil,"instance has no language ID")
+    env.IsInGroup=function(category) return not category end
+    check(app.SendText("raid"),"AUTO raid")
+    check(c.messages[#c.messages].channel=="RAID","AUTO raid destination")
+    env.IsInRaid=function() return false end
+    check(app.SendText("party"),"AUTO party")
+    check(c.messages[#c.messages].channel=="PARTY","AUTO party destination")
+    check(app.SendText("demonic","YELL"),"forced demonic yell")
+    check(c.messages[#c.messages].channel=="YELL" and c.messages[#c.messages].language==nil,"forced speech stays client default")
+    check(app.SendText("*fluestert.*","YELL"),"emote overrides forced channel")
+    check(c.messages[#c.messages].channel=="EMOTE" and c.messages[#c.messages].language==nil,"emote remains local action")
+    check(calls==1,"only normal solo speech calls central language policy")
+end

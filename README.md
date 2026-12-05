@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.5.3`
+## Aktueller Quellstand: Version `0.5.4`
+
+Gruppenkanäle werden vor dem Versand auf Verfügbarkeit geprüft, auch bei explizit erzwungenem Kanal. AUTO priorisiert Instanz, Schlachtzug, Gruppe und SAY. Erzwungenes dämonisches SAY/YELL bleibt in der Clientsprache; beschreibende Emotes behalten /me.
+
+## Historischer Quellstand: Version `0.5.3`
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
