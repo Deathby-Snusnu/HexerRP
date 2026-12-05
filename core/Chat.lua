@@ -13,8 +13,8 @@ local function ResolveChannel(channel)
     if not addon.channels[channel] then return nil end
     local inInstance = type(IsInGroup) == "function" and LE_PARTY_CATEGORY_INSTANCE
         and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)
-    local inRaid = type(IsInRaid) == "function" and IsInRaid()
-    local inGroup = type(IsInGroup) == "function" and IsInGroup()
+    local inRaid = type(IsInRaid) == "function" and IsInRaid(LE_PARTY_CATEGORY_HOME)
+    local inGroup = type(IsInGroup) == "function" and IsInGroup(LE_PARTY_CATEGORY_HOME)
     if channel == "AUTO" then
         if inInstance then return "INSTANCE_CHAT" end
         if inRaid then return "RAID" end
