@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LANGS = ("deDE", "enUS", "frFR")
 SPELLS = ["SUMMON_IMP","SUMMON_VOIDWALKER","CORRUPTION","SOULSTONE","FEAR"]
-AMBIENT = ["MURMUR","DEMONIC_WHISPER","DISTURBED"]
+AMBIENT = ["MURMUR","DEMONIC_WHISPER","DISTURBED","DEMONIC_SAY","DEMONIC_YELL"]
 VERSION = "0.6.0"
 
 class ExpandedVoices(unittest.TestCase):
@@ -42,7 +42,7 @@ class ExpandedVoices(unittest.TestCase):
                 for line in data.splitlines():
                     if line.startswith("append(root."):
                         voice_lines.extend(re.findall(r'"([^"]+)"', line))
-                self.assertEqual(len(voice_lines), 16)
+                self.assertEqual(len(voice_lines), 20)
                 self.assertEqual(len(voice_lines), len(set(voice_lines)))
                 self.assertEqual(sum(s.startswith("*") for s in voice_lines), 9)
                 whisper_line = next(line for line in data.splitlines()

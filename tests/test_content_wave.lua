@@ -14,17 +14,22 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
     local d=addon.localeData[lang]
     assert(count(d.texts)==56)
     assert(count(d.racial)==6)
-    local seen={}
+    local seen={gruppe={},ziel={}}
     for key,entry in pairs(d.texts) do
         assert(addon.localeData.deDE.texts[key],key)
-        local pool=entry.gruppe or entry.ziel
-        assert(type(pool)=="table" and #pool>=2,key)
-        for i=#pool-1,#pool do
-            local s=pool[i];valid(s)
-            assert(not s:find("%s",1,true),key)
-            assert(not seen[s],key);seen[s]=true
+        assert(entry.gruppe or entry.ziel,key)
+        for _,kind in ipairs({"gruppe","ziel"}) do
+            local pool=entry[kind]
+            if pool then
+                assert(type(pool)=="table" and #pool>=2,key)
+                for i=#pool-1,#pool do
+                    local s=pool[i];valid(s)
+                    assert(not s:find("%s",1,true),key)
+                    assert(not seen[kind][s],key);seen[kind][s]=true
+                end
+                assert(pool[#pool]:sub(1,1)=="*",key)
+            end
         end
-        assert(pool[#pool]:sub(1,1)=="*",key)
     end
     for race,entries in pairs(d.racial) do
         assert(entries.SUMMON_IMP,race)
