@@ -16,7 +16,7 @@ append(root.texts.CORRUPTION.gruppe, { "Manche Schulden werden erst mit der Zeit
 append(root.texts.SOULSTONE.ziel, { "Nur für den Fall, dass die Zukunft unhöflich wird.", "*hält einen dunkel schimmernden Stein behutsam zwischen zwei Fingern.*" })
 append(root.texts.FEAR.gruppe, { "Die Furcht war schon da. Ich habe sie nur vorgestellt.", "*flüstert eine Silbe, vor der selbst die Schatten zurückweichen.*" })
 append(root.ambient.MURMUR, { "Ich habe Nein gesagt. Wie oft muss ich das noch in Dämonisch wiederholen?", "*blickt streng in eine Ecke, in der offenbar niemand steht.*" })
-append(root.ambient.DEMONIC_WHISPER, { "*flüstert, dass sein Wichtel mehr Urlaub fordert.*", "*flüstert eine Folge erfundener, rauer Silben in den Schatten.*" })
+append(root.ambient.DEMONIC_WHISPER, { "*flüstert, dass der Wichtel mehr Urlaub fordert.*", "*flüstert eine Folge erfundener, rauer Silben in den Schatten.*" })
 append(root.ambient.DISTURBED, { "Das war kein Fluch. Das war eine deutliche Bitte.", "*prüft misstrauisch das Siegel auf einem kleinen Stein.*" })
 
 -- Distinct original speech and actions for every existing general key.
@@ -83,3 +83,14 @@ for key, lines in pairs(individual) do
     append(assert(entry.gruppe,key),lines)
     if entry.ziel then append(entry.ziel,lines) end
 end
+
+-- Additional fictional ambient dialogue; %p is the existing demon placeholder.
+local ambientVoices = {
+    MURMUR = {"Ich habe keinen Pakt mit der Dunkelheit geschlossen. Wir befinden uns noch in Vertragsverhandlungen.", "%p, das ist mein Notizbuch. Nicht dein Speiseplan."},
+    DISTURBED = {"Interessant. Der Schatten widerspricht der Lichtquelle.", "*dreht einen versiegelten Folianten um und betrachtet misstrauisch den Einband.*"},
+    OUTBURST = {"DAS STAND NICHT IM VERTRAG!", "*schlägt das Zauberbuch zu, als hätte es gerade widersprochen.*"},
+    DEMONIC_WHISPER = {"*wispert eine erfundene Beschwörungsformel und wartet auf ein Zeichen.*", "*murmelt %p eine kaum hörbare Folge kehliger Silben zu.*"},
+}
+for key,lines in pairs(ambientVoices) do append(root.ambient[key],lines) end
+append(root.ambient.DEMONIC_SAY, {"Vresh akh'zel. Mor nath.", "Khel'var zhur. Azh neth."})
+append(root.ambient.DEMONIC_YELL, {"KHEL'VAR AZH NETH!", "MOR ZHUR'AKH!"})

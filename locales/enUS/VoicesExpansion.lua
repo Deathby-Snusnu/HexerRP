@@ -83,3 +83,14 @@ for key, lines in pairs(individual) do
     append(assert(entry.gruppe,key),lines)
     if entry.ziel then append(entry.ziel,lines) end
 end
+
+-- Additional fictional ambient dialogue; %p is the existing demon placeholder.
+local ambientVoices = {
+    MURMUR = {"I have made no pact with darkness. We are still negotiating the contract.", "%p, that is my notebook. Not your menu."},
+    DISTURBED = {"Interesting. The shadow contradicts the light source.", "*turns a sealed tome over and studies its cover suspiciously.*"},
+    OUTBURST = {"THAT WAS NOT IN THE CONTRACT!", "*snaps the spellbook shut as though it had just objected.*"},
+    DEMONIC_WHISPER = {"*whispers an invented incantation and waits for a sign.*", "*murmurs a barely audible sequence of guttural syllables to %p.*"},
+}
+for key,lines in pairs(ambientVoices) do append(root.ambient[key],lines) end
+append(root.ambient.DEMONIC_SAY, {"Vresh akh'zel. Mor nath.", "Khel'var zhur. Azh neth."})
+append(root.ambient.DEMONIC_YELL, {"KHEL'VAR AZH NETH!", "MOR ZHUR'AKH!"})
