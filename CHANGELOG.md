@@ -1,4 +1,9 @@
-## Aktueller Quellstand: 0.5.4 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.0 (unveröffentlicht)
+
+- Alle 56 vorhandenen RP-Schlüssel mit je zwei individuellen Originalvarianten pro Sprache vertieft.
+- Keine neuen Spell-IDs, Zielmodi, Events oder Änderungen an persönlichen Texten und SavedVariables.
+
+## Historischer Quellstand: 0.5.4 (unveröffentlicht)
 
 Version `0.5.4` entspricht der TOC.
 

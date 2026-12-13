@@ -293,7 +293,7 @@ local function HandleCommand(message)
     elseif command == "status" then
         addon.CommandStatus()
     elseif command == "debug" and argument == "" then
-        addon.CommandDebug("WARLOCK", "0.5.4")
+        addon.CommandDebug("WARLOCK", "0.6.0")
     elseif command == "language" or command == "lang" then
         SetLanguage(argument)
     elseif command == "ambient" then
