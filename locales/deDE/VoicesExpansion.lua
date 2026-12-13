@@ -80,7 +80,8 @@ local individual = {
 }
 for key, lines in pairs(individual) do
     local entry = assert(root.texts[key],key)
-    append(assert(entry.gruppe,key),lines)
+    assert(entry.gruppe or entry.ziel,key)
+    append(entry.gruppe,lines)
     if entry.ziel then append(entry.ziel,lines) end
 end
 

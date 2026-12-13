@@ -17,7 +17,7 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
     local seen={}
     for key,entry in pairs(d.texts) do
         assert(addon.localeData.deDE.texts[key],key)
-        local pool=entry.gruppe
+        local pool=entry.gruppe or entry.ziel
         assert(type(pool)=="table" and #pool>=2,key)
         for i=#pool-1,#pool do
             local s=pool[i];valid(s)
