@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.5.4`
+## Aktueller Quellstand: Version `0.6.0`
+
+Alle 56 vorhandenen RP-Schlüssel erhalten individuelle neue Dialoge und Emotes in DE/EN/FR. 16 wiederholte Rassen-Gruppenpools individuell neu verfasst; alle sechs vorhandenen Volksprofile erhalten eigene Wichtel-Beschwörungstexte. Alle sechs Ambient-Kategorien mit zusätzlichen Originaltexten vertieft, einschließlich erfundener dämonischer Fragmente und optionalem %p-Dämonennamen. Bestehende Zielmodi, Dämonenplatzhalter, persönliche Texte, SavedVariables, Chat- und Ambient-Regeln bleiben erhalten. Keine neuen Cast-Zuordnungen oder automatischen Chat-Ausgaben. Ingame-Abnahme offen.
+
+## Historischer Quellstand: Version `0.5.4`
 
 Gruppenkanäle werden vor dem Versand auf Verfügbarkeit geprüft, auch bei explizit erzwungenem Kanal. AUTO priorisiert Instanz, Schlachtzug, Gruppe und SAY. Erzwungenes dämonisches SAY/YELL bleibt in der Clientsprache; beschreibende Emotes behalten /me.
 
@@ -6,7 +10,7 @@ Gruppenkanäle werden vor dem Versand auf Verfügbarkeit geprüft, auch bei expl
 
 Gemeinsame Konsolenhilfe, Status und Debug, `racial 0-100` und lesende Einstellungsabfragen für chance, cooldown, racial, language/lang und channel. Diagnose bleibt lokal; keine neuen Events oder Chat-Automatik. Bestehende Makros und Einstellungen bleiben erhalten.
 
-## Aktueller Quellstand: Version `0.5.2`
+## Historischer Quellstand: Version `0.5.2`
 
 - `/wrp ambient off` verwirft vorgemerkte Ambient-Texte sofort.
 - Auch bei direkter Deaktivierung über Einstellungen kann kein vorgemerkter Text mehr versendet werden; ein erneutes Aktivieren startet mit leerer Vormerkung.

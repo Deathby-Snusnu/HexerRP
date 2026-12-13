@@ -428,7 +428,7 @@ for lang, legacy in pairs(obsoleteExpansion) do
             end
             check(named >= 1 and emote, lang .. " named target speech/emote for " .. key)
             local added = addedVariants(pool.ziel, baselinePool.ziel)
-            check(#added == (key == "SOULSTONE" and 4 or 2), lang .. " adds target variants for " .. key)
+            check(#added == (key == "SOULSTONE" and 6 or 4), lang .. " adds target variants for " .. key)
             local addedSpeech, addedEmote = false, false
             local addedNamed = 0
             for _, line in ipairs(added) do

@@ -1,4 +1,11 @@
-## Aktueller Quellstand: 0.5.4 (unveröffentlicht)
+## Aktueller Quellstand: 0.6.0 (unveröffentlicht)
+
+- Alle 56 vorhandenen RP-Schlüssel mit je zwei individuellen Originalvarianten pro Sprache vertieft.
+- 16 wiederholte Rassen-Gruppenpools je Sprache durch individuelle Ansagen und Emotes ersetzt; sechs neue Wichtel-Pools je Sprache. Bestehende Zieltexte erhalten.
+- Sechs Ambient-Kategorien erweitert; erfundene dämonische Fragmente bleiben keine behaupteten Übersetzungen einer offiziellen Sprache.
+- Keine neuen Spell-IDs, Zielmodi, Events oder Änderungen an persönlichen Texten und SavedVariables.
+
+## Historischer Quellstand: 0.5.4 (unveröffentlicht)
 
 Version `0.5.4` entspricht der TOC.
 

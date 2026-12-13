@@ -19,3 +19,5 @@ jobs:
         run: lua${{ matrix.lua }} tests/test_addon.lua
       - name: Run Python content contracts
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Content wave parity
+        run: lua${{ matrix.lua }} tests/test_content_wave.lua
