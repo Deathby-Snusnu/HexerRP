@@ -1,6 +1,6 @@
 ## Aktueller Quellstand: Version `0.6.0`
 
-Alle 56 vorhandenen RP-Schlüssel erhalten individuelle neue Dialoge und Emotes in DE/EN/FR. Bestehende Zielmodi, Dämonenplatzhalter, persönliche Texte, SavedVariables, Chat- und Ambient-Regeln bleiben erhalten. Keine neuen Cast-Zuordnungen oder automatischen Chat-Ausgaben. Ingame-Abnahme offen.
+Alle 56 vorhandenen RP-Schlüssel erhalten individuelle neue Dialoge und Emotes in DE/EN/FR. 16 wiederholte Rassen-Gruppenpools individuell neu verfasst; alle sechs vorhandenen Volksprofile erhalten eigene Wichtel-Beschwörungstexte. Bestehende Zielmodi, Dämonenplatzhalter, persönliche Texte, SavedVariables, Chat- und Ambient-Regeln bleiben erhalten. Keine neuen Cast-Zuordnungen oder automatischen Chat-Ausgaben. Ingame-Abnahme offen.
 
 ## Historischer Quellstand: Version `0.5.4`
 
