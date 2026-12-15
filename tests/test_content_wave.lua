@@ -12,7 +12,12 @@ local function valid(s)
 end
 for _,lang in ipairs({"deDE","enUS","frFR"}) do
     local d=addon.localeData[lang]
-    assert(count(d.texts)==56)
+    assert(count(d.texts)==58)
+    for _,key in ipairs({"DEMON_SKIN","AMPLIFY_CURSE"}) do
+        local pool=assert(d.texts[key],lang.."/"..key)
+        assert(type(pool.gruppe)=="table" and #pool.gruppe==6 and not pool.ziel,key)
+        for _,s in ipairs(pool.gruppe) do valid(s);assert(not s:find("%s",1,true),key) end
+    end
     assert(count(d.racial)==6)
     local seen={gruppe={},ziel={}}
     for key,entry in pairs(d.texts) do
@@ -50,4 +55,4 @@ for _,lang in ipairs({"deDE","enUS","frFR"}) do
         end
     end
 end
-print("HexerRP: 56 ability families, six racial profiles and six ambient categories")
+print("HexerRP: 58 ability families, six racial profiles and six ambient categories")

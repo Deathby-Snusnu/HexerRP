@@ -344,4 +344,26 @@ addon.localeData.frFR.texts = {
     PORTAL_SUMMONING = { name = "Portail d'invocation", gruppe = { "Un portail est une porte avec de bien pires voisins.", "Ne marche pas sur les runes. La porte est sensible.", "*trace un large anneau de runes gangrenées.*", "*touche d'un doigt le bord d'un passage ondoyant.*" }, },
     SPELL_LOCK = { name = "Verrou magique", gruppe = { "Tes mots ne trouveront aucune sortie aujourd'hui.", "Même la meilleure formule exige une bouche libre.", "*éteint une rune bleue d'un claquement de doigts.*", "*place un cercle de silence autour d'une syllabe murmurée.*" }, ziel = { "Cette prochaine syllabe te restera dans la gorge, %s." }, },
     FEL_DOMINATION = { name = "Domination gangrenée", gruppe = { "Un démon doit savoir qui rédige les règles ici.", "Les légions infernales sont fort mal dirigées.", "*déchire un sceau démoniaque d'un geste brusque.*", "*frappe une marque clignotante sur le sol.*" }, },
+    DEMON_SKIN = {
+        name = "Peau de démon",
+        gruppe = {
+            "La peau est mortelle. Le pacte ne l'est pas forcément.",
+            "Une seconde peau, et aucune des deux n'appartient à la Lumière.",
+            "Mes cicatrices vont avoir de la compagnie.",
+            "*trace des marques protectrices sombres sur les avant-bras.*",
+            "*laisse une fine pellicule d'ombre recouvrir sa peau.*",
+            "*examine les runes protectrices qui brillent aux poignets.*",
+        },
+    },
+    AMPLIFY_CURSE = {
+        name = "Malédiction amplifiée",
+        gruppe = {
+            "Une malédiction ordinaire ne me suffira pas aujourd'hui.",
+            "La prochaine syllabe pèsera davantage.",
+            "Un peu d'insistance ne fait pas de mal à une formule.",
+            "*condense une rune noire entre ses mains.*",
+            "*trace un second cercle autour du sceau palpitant.*",
+            "*murmure une syllabe supplémentaire dans la formule en attente.*",
+        },
+    },
 }

@@ -383,4 +383,26 @@ addon.localeData.deDE.texts = {
     PORTAL_SUMMONING = { name = "Beschwörungsportal", gruppe = { "Ein Portal ist nur eine Tür mit schlechteren Nachbarn.", "Bitte nicht über die Runen stolpern. Die Tür ist empfindlich.", "*zieht einen breiten Kreis aus Fel-Runen in die Luft.*", "*hält die Fingerspitzen an den Rand eines wabernden Durchgangs.*" }, },
     SPELL_LOCK = { name = "Zaubersperre", gruppe = { "Eure Worte finden heute keinen Ausgang.", "Selbst die stärkste Formel benötigt einen freien Mund.", "*knipst eine blaue Rune mit einem Fingerschnippen aus.*", "*legt einen schmalen Bannkreis um eine flüsternde Silbe.*" }, ziel = { "%s, die nächste Silbe bleibt Euch im Hals." }, },
     FEL_DOMINATION = { name = "Teufelsbeherrschung", gruppe = { "Ein Dämon sollte wissen, wer hier die Regeln schreibt.", "Das Heer der Hölle hat offenbar schlechte Vorgesetzte.", "*reißt ein dämonisches Siegel mit einer Handbewegung auf.*", "*schlägt ein flackerndes Mal auf den Boden.*" }, },
+    DEMON_SKIN = {
+        name = "Dämonenhaut",
+        gruppe = {
+            "Die Haut ist sterblich. Der Pakt muss es nicht sein.",
+            "Eine zweite Haut, und keine davon gehört dem Licht.",
+            "Meine Narben bekommen Gesellschaft.",
+            "*zieht mit zwei Fingern dunkle Schutzzeichen über die Unterarme.*",
+            "*lässt einen dünnen Schattenfilm über die Haut gleiten.*",
+            "*prüft die schimmernden Schutzrunen an den Handgelenken.*",
+        },
+    },
+    AMPLIFY_CURSE = {
+        name = "Fluch verstärken",
+        gruppe = {
+            "Ein gewöhnlicher Fluch genügt mir heute nicht.",
+            "Die nächste Silbe wird schwerer wiegen.",
+            "Ein wenig Nachdruck schadet der Formel nicht.",
+            "*verdichtet eine schwarze Rune zwischen beiden Händen.*",
+            "*zieht einen zweiten Kreis um das pulsierende Fluchsiegel.*",
+            "*flüstert eine zusätzliche Silbe in die wartende Formel.*",
+        },
+    },
 }
