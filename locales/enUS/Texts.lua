@@ -345,4 +345,26 @@ addon.localeData.enUS.texts = {
     PORTAL_SUMMONING = { name = "Portal of Summoning", gruppe = { "A portal is merely a door with worse neighbors.", "Please do not step on the runes. The door is sensitive.", "*draws a wide ring of fel runes in the air.*", "*touches the edge of a wavering passage with two fingertips.*" }, },
     SPELL_LOCK = { name = "Spell Lock", gruppe = { "Your words will find no exit today.", "Even the strongest incantation needs an open mouth.", "*snaps a blue rune out with a flick of the fingers.*", "*sets a narrow ward around a whispered syllable.*" }, ziel = { "That next syllable stays in your throat, %s." }, },
     FEL_DOMINATION = { name = "Fel Domination", gruppe = { "A demon ought to know who writes the rules here.", "The legions of hell seem poorly managed.", "*tears open a demonic seal with a sharp gesture.*", "*strikes a flickering mark upon the ground.*" }, },
+    DEMON_SKIN = {
+        name = "Demon Skin",
+        gruppe = {
+            "Skin is mortal. The pact need not be.",
+            "A second skin, and neither belongs to the Light.",
+            "My scars are about to gain company.",
+            "*traces dark protective marks along both forearms.*",
+            "*lets a thin film of shadow settle over the skin.*",
+            "*checks the shimmering wards at both wrists.*",
+        },
+    },
+    AMPLIFY_CURSE = {
+        name = "Amplify Curse",
+        gruppe = {
+            "An ordinary curse will not suffice today.",
+            "The next syllable will carry more weight.",
+            "A little emphasis never hurt an incantation.",
+            "*compresses a black rune between both hands.*",
+            "*draws a second circle around the pulsing curse seal.*",
+            "*whispers an extra syllable into the waiting incantation.*",
+        },
+    },
 }

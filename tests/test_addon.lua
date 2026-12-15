@@ -323,6 +323,22 @@ check(hostile.addon.BuildText("INCINERATE"):find("HOSTILE_SENTINEL_580",1,true),
     "incinerate can address hostile target")
 check(not hostile.addon.BuildText("RAIN_OF_FIRE"):find("HOSTILE_SENTINEL_580",1,true),
     "area spell never names arbitrary target")
+-- New active player abilities are self-only, even with a hostile target.
+for _,lang in ipairs({"deDE","enUS","frFR"}) do
+    local one = newClient({target="WRONG_TARGET", hostile=true, db={personalTexts={
+        DEMON_SKIN={ziel={"target=%s"},gruppe={"Skin self"}},
+        AMPLIFY_CURSE={ziel={"target=%s"},gruppe={"Amplify self"}},
+    }}})
+    one.command("language "..lang)
+    for _,key in ipairs({"DEMON_SKIN","AMPLIFY_CURSE"}) do
+        local expected = key=="DEMON_SKIN" and "Skin self" or "Amplify self"
+        check(one.addon.BuildText(key)==expected,lang.." self-only and personal "..key)
+        one.addon.db.personalTexts[key]=nil
+        local text=one.addon.BuildText(key)
+        check(type(text)=="string" and not text:find("WRONG_TARGET",1,true)
+            and not text:find("%s",1,true),lang.." safe base "..key)
+    end
+end
 local preserved = newClient({db={personalTexts={WRACK={"Mein eigener Hexerfluch."}}}})
 check(preserved.addon.BuildText("WRACK") == "Mein eigener Hexerfluch.",
     "warlock personal texts take priority")

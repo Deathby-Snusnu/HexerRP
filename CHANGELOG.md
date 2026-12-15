@@ -1,4 +1,9 @@
-## Aktueller Quellstand: 0.6.0 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.0 (unveröffentlicht)
+
+- Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170) und https://talentsforever.com/warlock/abilities (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
+- 58 allgemeine RP-Schlüssel, neue Sprachparitäts- und Zielmodus-Regressionen.
+
+## Historischer Quellstand: 0.6.0 (unveröffentlicht)
 
 - Alle 56 vorhandenen RP-Schlüssel mit je zwei individuellen Originalvarianten pro Sprache vertieft.
 - 16 wiederholte Rassen-Gruppenpools je Sprache durch individuelle Ansagen und Emotes ersetzt; sechs neue Wichtel-Pools je Sprache. Bestehende Zieltexte erhalten.
