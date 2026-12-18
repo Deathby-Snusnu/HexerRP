@@ -1,12 +1,13 @@
 ## Interface: 16001
-## Title: Hexer RP
+## Title: HexerRP
 ## Notes: Rollenspieltexte und seltenes Ambient-RP fuer Hexenmeister
 ## Author: Hannes; HexerRP adaptation
-## Version: 0.7.0
+## Version: 0.7.1
 ## SavedVariablesPerCharacter: HexerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 
 config\Settings.lua
+core\Console.lua
 locales\Init.lua
 locales\deDE\Texts.lua
 locales\deDE\Racial.lua

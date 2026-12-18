@@ -7,8 +7,8 @@
 
 local _, addon = ...
 
-function addon.Notify(message)
-    print("|cff8b5cf6Hexer RP:|r " .. message)
+function addon.Notify(message, level)
+    addon.Console.Notify(message, level)
 end
 
 function addon.ValidNumber(value, maximum, minimum)
@@ -18,7 +18,7 @@ end
 
 function addon.InitializeDatabase()
     if HexerRP_CharacterDB ~= nil and type(HexerRP_CharacterDB) ~= "table" then
-        addon.Notify("Ungueltige gespeicherte Einstellungen; Standardwerte werden geladen.")
+        addon.Notify("Ungueltige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
         HexerRP_CharacterDB = nil
     end
     HexerRP_CharacterDB = HexerRP_CharacterDB or {}
