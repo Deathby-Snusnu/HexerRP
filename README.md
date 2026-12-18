@@ -1,4 +1,8 @@
-## Aktueller Quellstand: Version `0.7.0`
+## Aktueller Quellstand: 0.7.1 (unveröffentlicht)
+
+Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login-Zeile mit TOC-Version (moderne/Legacy-API, sonst ?), Klassenfarbe, geladen/inaktiv und tatsächlichem Hilfebefehl. DE/EN/FR für Login und gemeinsame Status-/Debug-Texte nach Client-Sprache; RP-Ausgabesprache unabhängig. Standalone-Helfer, keine neue Abhängigkeit oder Änderung an Chatversand, RP-Texten, SavedVariables oder Makros. Ältere individuelle Diagnose-/Fehlermeldungen bleiben in ihrer bisherigen Sprache. Prüfen im Live-Client steht aus.
+
+## Historischer Quellstand: Version `0.7.0`
 
 Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170) und https://talentsforever.com/warlock/abilities (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
 

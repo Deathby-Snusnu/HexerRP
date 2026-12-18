@@ -37,6 +37,5 @@ eventFrame:SetScript("OnEvent", function()
     addon.isWarlock=class=="WARLOCK"
     addon.ready=true
     addon.StartAmbientSystem()
-    addon.Notify("geladen. Befehle: /wrp und /hexerrp.")
-    if not addon.isWarlock then addon.Notify("Kein Hexenmeister: Einstellungen verfuegbar, RP-Ausgabe deaktiviert.") end
+    addon.Console.Login()
 end)
