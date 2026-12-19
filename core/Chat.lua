@@ -6,6 +6,7 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 addon.channels = { AUTO=true, SAY=true, YELL=true, EMOTE=true, PARTY=true, RAID=true, INSTANCE_CHAT=true }
 
@@ -33,7 +34,7 @@ end
 
 local function PrepareText(text)
     local a, b = text:sub(1,1)=="*", text:sub(-1)=="*"
-    if a ~= b then addon.Notify("Text nicht gesendet: fehlerhafte Emote-Markierung."); return nil,nil end
+    if a ~= b then addon.Notify(L("Text nicht gesendet: fehlerhafte Emote-Markierung.", "Text not sent: invalid emote markup.", "Texte non envoyé : balisage d’emote incorrect.")); return nil,nil end
     if a and b then
         local t=text:sub(2,-2):match("^%s*(.-)%s*$")
         if not t or t=="" then return nil,nil end
@@ -47,7 +48,7 @@ function addon.SendText(text, forcedChannel)
     local message,isEmote=PrepareText(text)
     if not message then return false end
     if #message>255 or message:find("[\r\n]") or message:find("|",1,true) then
-        addon.Notify("Text nicht gesendet: ungueltiges Chatformat.")
+        addon.Notify(L("Text nicht gesendet: ungültiges Chatformat.", "Text not sent: invalid chat format.", "Texte non envoyé : format de chat invalide."))
         return false
     end
     local channel
@@ -56,7 +57,7 @@ function addon.SendText(text, forcedChannel)
     else channel = addon.GetChatChannel() end
     if not channel then return false end
     if not C_ChatInfo or type(C_ChatInfo.SendChatMessage)~="function" then
-        addon.Notify("Dieser Client stellt keine unterstuetzte Chat-API bereit.")
+        addon.Notify(L("Dieser Client stellt keine unterstützte Chat-API bereit.", "This client provides no supported chat API.", "Ce client ne fournit pas d’API de chat compatible."))
         return false
     end
     local languageID

@@ -6,13 +6,14 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 HexerRP = addon
 addon.ready = false
 
 function addon.TryText(key)
-    if not addon.ready then addon.Notify("Noch nicht geladen."); return false end
-    if not addon.isWarlock then addon.Notify("RP-Texte sind nur fuer Hexenmeister verfuegbar."); return false end
+    if not addon.ready then addon.Notify(L("Noch nicht geladen.", "Not loaded yet.", "Pas encore chargé.")); return false end
+    if not addon.isWarlock then addon.Notify(L("RP-Texte sind nur für Hexenmeister verfügbar.", "RP texts are only available for warlocks.", "Textes RP réservés aux démonistes.")); return false end
     if type(key)~="string" or key=="" then return false end
 
     -- A due ambient line gets the next real player-triggered RP action.
@@ -21,7 +22,7 @@ function addon.TryText(key)
 
     key=key:upper()
     local text=addon.BuildText(key)
-    if not text then addon.Notify("Kein nutzbarer Text fuer "..key.." vorhanden."); return false end
+    if not text then addon.Notify(L("Kein nutzbarer Text für ", "No usable text for ", "Aucun texte utilisable pour ")..key..L(" vorhanden.", " available.", " disponible.")); return false end
     if not addon.CooldownReady() then return false end
     if math.random(100)>addon.db.textChance then return false end
     if not addon.SendText(text) then return false end
