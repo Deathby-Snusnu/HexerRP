@@ -6,6 +6,7 @@
 -- file, You can obtain one at https://mozilla.org/MPL/2.0/.
 
 local _, addon = ...
+local L = addon.Console.L
 
 function addon.Notify(message, level)
     addon.Console.Notify(message, level)
@@ -18,7 +19,7 @@ end
 
 function addon.InitializeDatabase()
     if HexerRP_CharacterDB ~= nil and type(HexerRP_CharacterDB) ~= "table" then
-        addon.Notify("Ungueltige gespeicherte Einstellungen; Standardwerte werden geladen.", "warning")
+        addon.Notify(L("Ungültige gespeicherte Einstellungen; Standardwerte werden geladen.", "Invalid saved settings; loading defaults.", "Réglages enregistrés invalides ; chargement des valeurs par défaut."), "warning")
         HexerRP_CharacterDB = nil
     end
     HexerRP_CharacterDB = HexerRP_CharacterDB or {}
