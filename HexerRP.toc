@@ -2,7 +2,7 @@
 ## Title: HexerRP
 ## Notes: Rollenspieltexte und seltenes Ambient-RP fuer Hexenmeister
 ## Author: Hannes; HexerRP adaptation
-## Version: 0.7.4
+## Version: 0.7.5
 ## SavedVariablesPerCharacter: HexerRP_CharacterDB
 ## OptionalDeps: RPChatMod
 

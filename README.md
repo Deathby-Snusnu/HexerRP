@@ -1,6 +1,18 @@
 # Readme
 
-## Aktueller Quellstand: 0.7.4 (unveröffentlicht)
+## Aktueller Quellstand: 0.7.5 (unveröffentlicht)
+
+Persönliche Ambient- und MusicRP-Texte verwenden weiterhin die bestehenden, charaktergebundenen `personalTextsByLocale`-Pools. Ambient: `AMBIENT_DEFAULT`, optional kategorienbezogen `AMBIENT_<KATEGORIE>`. MusicRP: `MUSIC_<ZAUBERSCHLÜSSEL>` nach bestandenem bestehendem MusicRP-Aktivierungs- und Zufallscheck. Reguläre persönliche Zaubertexte behalten Vorrang; fehlende oder ungültige persönliche Sonderpools fallen auf die bisherigen Sammlungen zurück. Kein neuer automatischer Chatversand, keine Migration und keine fest verdrahteten Charakternamen. Dämonische Ambient-Kategorien werden nur durch explizite Kategorieschlüssel ersetzt; die bisherige Kanalwahl bleibt erhalten.
+
+Für Ambient und MusicRP im RPTextStudio (ab 2.3.0 über „Persönliche Texte“ als neue lokalisierte persönliche Schlüssel anlegbar):
+
+- `AMBIENT_DEFAULT`: eigene Ambient-Pooltexte in der gewählten RP-Ausgabesprache.
+- Ambient-Kategorieschlüssel: `AMBIENT_MURMUR`, `AMBIENT_DISTURBED`, `AMBIENT_OUTBURST`, `AMBIENT_DEMONIC_WHISPER`, `AMBIENT_DEMONIC_SAY`, `AMBIENT_DEMONIC_YELL`. Kategoriespezifisch vor dem Standardpool.
+- `MUSIC_SHADOW_BOLT` (Beispiel): eigener MusicRP-Pool für einen bestehenden Zauberschlüssel, nur bei aktiviertem MusicRP und erfolgreicher Zufallsprüfung. Normale persönliche Zaubertexte bleiben vorrangig.
+- Ambient-Texte ohne Zielplatzhalter; %p ist bei verfügbarem Begleiternamen möglich. Dämonische Kategorien haben keine AMBIENT_DEFAULT-Übernahme; explizite Texte für DEMONIC_WHISPER als *…* schreiben. MusicRP unterstützt die bestehenden Ziel-/Dämonenplatzhalter. `%%` ergibt ein Prozentzeichen. Sternchen-Emotes nutzen den bestehenden Ausgabeweg.
+- Die Sonderpools sind in der bestehenden persönlichen Schlüsselsammlung gespeichert und können über deren gewöhnliche manuelle Textfunktion weiterhin ausdrücklich aufgerufen werden. Keine automatische neue Chat-Ausgabe. Leere/ungültige Pools oder nicht ausgewählte Sprachen ändern nichts an der Standardauswahl.
+
+## Historischer Quellstand: 0.7.4 (unveröffentlicht)
 
 Charaktergebundene RP-Texte: optionales, sprachbezogenes `personalTextsByLocale` in der bestehenden `HexerRP_CharacterDB` (deDE/enUS/frFR). Gültiger persönlicher Pool der aktuellen RP-Ausgabesprache hat Vorrang, danach vorhandener sprachunabhängiger `personalTexts`-Pool und die reguläre Textauswahl. Keine Migration oder Löschung der alten Daten; fehlende/ungültige neue Pools fallen zurück. Keine automatische Chat-Ausgabe. Editor-Verwaltung und Live-Abnahme folgen separat.
 
