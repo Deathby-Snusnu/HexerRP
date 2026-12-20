@@ -1,3 +1,5 @@
+# Readme
+
 ## Aktueller Quellstand: 0.7.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -12,7 +14,7 @@ Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login
 
 ## Historischer Quellstand: Version `0.7.0`
 
-Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170) und https://talentsforever.com/warlock/abilities (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
+Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: <https://questing.wiki/wow-forever/spells/warlock/> (Beta 1.60.1.70170) und <https://talentsforever.com/warlock/abilities> (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
 
 ## Historischer Quellstand: Version `0.6.0`
 
@@ -46,7 +48,7 @@ Diese Erweiterung vertieft die eigenständige Rollenspielstimme für **Hexenmeis
 
 **Versionierung:** Die TOC trägt für diese Entwicklung `0.5.1`; es wurde noch kein Release erstellt. Beim späteren Merge müssen RPTextStudio und RPAddOns die neuen Dateien und den Versionsstand übernehmen.
 
-# Hexer RP
+## Hexer RP
 
 ## HexerRP 0.5.0: erweiterte Flüche und Dämonenrituale
 

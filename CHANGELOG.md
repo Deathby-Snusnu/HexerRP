@@ -1,3 +1,5 @@
+# Changelog
+
 ## Aktueller Quellstand: 0.7.3 (unveröffentlicht)
 
 Sprachharmonisierung (RPAddOns #30): individuelle lokale Hilfe-, Status-, Debug-, Listen- und Fehlermeldungen nach Client-Sprache DE/EN/FR, einschließlich vorhandener Warn-/Fehlerpfade. Technische Kennungen, Befehlsgrammatik und RP-Ausgabesprache bleiben unabhängig. Keine Änderung an RP-Texten, Chatversand, Zaubererkennung, Makros oder SavedVariables. Quiet Login unverändert. Automatisierte Tests; Live-Abnahme offen.
@@ -12,7 +14,7 @@ Einheitliche lokale Lade-, Hilfe- und Statusmeldungen (RPAddOns #30). Eine Login
 
 ## Historischer Quellstand: 0.7.0 (unveröffentlicht)
 
-- Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: https://questing.wiki/wow-forever/spells/warlock/ (Beta 1.60.1.70170) und https://talentsforever.com/warlock/abilities (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
+- Zwei neue aktive Spielerfähigkeiten: `DEMON_SKIN` (Dämonenhaut) und `AMPLIFY_CURSE` (Fluch verstärken), je sechs originale Dialoge/Emotes in DE/EN/FR. Beide sind zielunabhängig; bestehende persönliche Texte und historische Schlüssel bleiben erhalten. Referenz: <https://questing.wiki/wow-forever/spells/warlock/> (Beta 1.60.1.70170) und <https://talentsforever.com/warlock/abilities> (Stand 12.12.2026). Numerische Zuordnung folgt nach Merge separat in RPChatMod; keine neuen Events oder Chat-Automatik. Ingame-Abnahme offen.
 - 58 allgemeine RP-Schlüssel, neue Sprachparitäts- und Zielmodus-Regressionen.
 
 ## Historischer Quellstand: 0.6.0 (unveröffentlicht)
@@ -34,17 +36,13 @@ Version `0.5.4` entspricht der TOC.
 - Version `0.5.3` entspricht der TOC.
 - Gemeinsame Konsolenhilfe, Status, Debug, Rassentextchance und lesende Abfragen. Keine Änderung der Textpools oder SavedVariables.
 
-# Changelog
-
 ## Unreleased
 
 - 20 weitere eigenständige MusicRP-Songmotive mit /say und /me in deDE/enUS/frFR, rotierende Varianten je Fähigkeit und Regressionstests.
 
-
 - Optionales MusicRP mit 12 eigenständigen Songmotiv-Pools (deDE/enUS/frFR), standardmäßig deaktiviert.
 - `/wrp music on|off|status|chance 0-100` und Regressionstests für Sprache, Rasse, Ziel und Chatkanal.
 - Keine fremden Songtextzeilen; Musiktitel dienen nur als Inspirations-Metadaten.
-
 
 Änderungen an HexerRP. Für undatierte Einträge wird kein Datum ergänzt;
 eine unklare Versionszuordnung bleibt ausdrücklich offen.
@@ -81,14 +79,14 @@ eine unklare Versionszuordnung bleibt ausdrücklich offen.
   Modulübersicht und gemeinsame Anleitungen präzisiert.
 - Historie sprachlich und strukturell vereinheitlicht, ohne Releases zu erfinden.
 
-### Hinzugefügt
+### Hinzugefügt: Dynamische Schlüssellisten
 
 - Dynamische Schluessellisten mit `/wrp list`, `/wrp list racial` und
   `/wrp list all` ergaenzt.
 
 ## [0.3.0] - 2026-10-19
 
-### Hinzugefügt
+### Hinzugefügt: Rassenspezifische Zaubertexte
 
 - Neue rassenspezifische Zaubertextpools für Gnom, Mensch, Ork, Untote,
   Blutelfen und Trolle in DE, EN und FR.
@@ -97,7 +95,7 @@ eine unklare Versionszuordnung bleibt ausdrücklich offen.
 
 ## [0.2.3] - 2026-10-17
 
-### Hinzugefügt
+### Hinzugefügt: Fluch der Tollkühnheit
 
 - `CURSE_RECKLESSNESS` für Fluch der Tollkühnheit in deDE, enUS und frFR.
 - Zielbezogene Dialoge, `/me`-Handlungen und zielunabhängige Ausweichtexte.
@@ -111,7 +109,7 @@ eine unklare Versionszuordnung bleibt ausdrücklich offen.
 
 ## [0.2.1] - 2026-10-16
 
-### Hinzugefügt
+### Hinzugefügt: Lebenslinie
 
 - `LIFE_FUNNEL` für Lebenslinie in deDE, enUS und frFR.
 - Lebenslinie verwendet ausschließlich den aktiven Dämonen über `%p`;
@@ -119,7 +117,7 @@ eine unklare Versionszuordnung bleibt ausdrücklich offen.
 
 ## [0.2.0] - 2026-10-14
 
-### Geändert
+### Geändert: Textauswahl und Fallback
 
 - Einheitliche Textauswahl und Fallback-Logik für Ziel, Gruppe und Dämon.
 - Erweiterter DE/EN/FR-Zauber- und Ambient-Textvorrat.
@@ -137,7 +135,7 @@ Release-Zuordnung erhalten:
 
 ## [0.1.5] - 2026-10-13
 
-### Hinzugefügt
+### Hinzugefügt: Dämonische Ambient-Sprache
 
 - Dämonische Ambient-Sprachfragmente in drei Lautstärken:
   `DEMONIC_WHISPER`, `DEMONIC_SAY` und `DEMONIC_YELL`.
@@ -148,7 +146,7 @@ Release-Zuordnung erhalten:
 - `/wrp ambient test demonic` wählt zufällig eine dämonische Variante;
   die drei Unterkategorien können ebenfalls direkt getestet werden.
 
-### Geändert
+### Geändert: Ambient-Gewichtung und Kanal erzwingen
 
 - Die Ambient-Gewichtung enthält nun seltene dämonische Sprache; laute
   Ausbrüche per `/yell` bleiben absichtlich sehr selten.
@@ -157,7 +155,7 @@ Release-Zuordnung erhalten:
 
 ## [0.1.4] - 2026-10-12
 
-### Geändert
+### Geändert: Omen und Fluch der Pein
 
 - Omen der Pein und Fluch der Pein sind getrennte Textschlüssel.
 - `OMEN_AGONY` beschreibt den Einzelziel-Schaden-über-Zeit-Effekt.
@@ -166,21 +164,21 @@ Release-Zuordnung erhalten:
 
 ## [0.1.3]
 
-### Hinzugefügt
+### Hinzugefügt: Schwäche-, Immolate- und Corruption-Texte
 
 - Fluch der Schwäche (`CURSE_WEAKNESS`) mit deutschen, englischen und
   französischen Texten, sowohl zielbezogen als auch zielunabhängig.
 - Zusätzliche zielunabhängige Texte für `IMMOLATE` und `CORRUPTION` in
   allen drei Sprachen.
 
-### Geändert
+### Geändert: Persönlicher Text-Fallback
 
 - Unbrauchbare persönliche Textpools fallen auf die normalen Locale-Texte
   zurück.
 
 ## [0.1.2]
 
-### Geändert
+### Geändert: Ambient-Timer
 
 - Der Ambient-Timer sendet keine geschützten Chatnachrichten selbstständig.
 - Fällige Ambient-Texte werden vorgemerkt und bei einem
@@ -190,7 +188,7 @@ Release-Zuordnung erhalten:
 
 ## [0.1.0]
 
-### Hinzugefügt
+### Hinzugefügt: Erste Fassung
 
 - Erste Fassung mit deutschen, englischen und französischen Texten,
   Zauber-RP, Dämonenplatzhaltern und Ambient-System.
