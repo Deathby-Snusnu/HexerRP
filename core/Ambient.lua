@@ -47,21 +47,29 @@ end
 
 function addon.BuildAmbient(category)
     local demonName = addon.GetDemonName()
-    if type(addon.GetLocalizedPersonalText) == "function" then
-        local personal
-        if type(category) == "string" then
-            personal = addon.GetLocalizedPersonalText("AMBIENT_" .. category, nil, demonName)
+    local function personalText()
+        if type(addon.GetLocalizedPersonalText) == "function" then
+            local personal
+            if type(category) == "string" then
+                personal = addon.GetLocalizedPersonalText("AMBIENT_" .. category, nil, demonName)
+            end
+            -- Demonic categories retain their distinct voice/channel unless explicitly customized.
+            if not personal and (type(category) ~= "string" or not category:match("^DEMONIC_")) then
+                personal = addon.GetLocalizedPersonalText("AMBIENT_DEFAULT", nil, demonName)
+            end
+            if personal then return personal end
         end
-        -- Demonic categories retain their distinct voice/channel unless explicitly customized.
-        if not personal and (type(category) ~= "string" or not category:match("^DEMONIC_")) then
-            personal = addon.GetLocalizedPersonalText("AMBIENT_DEFAULT", nil, demonName)
-        end
-        if personal then return personal end
     end
-    local lang = addon.GetOutputLanguage()
-    local pool = addon.GetLocalePoolExact(lang, "ambient", category)
-        or addon.GetLocalePoolExact("deDE", "ambient", category)
-    return addon.ChooseText(pool, nil, demonName)
+    local function standardText()
+        local lang = addon.GetOutputLanguage()
+        local pool = addon.GetLocalePoolExact(lang, "ambient", category)
+            or addon.GetLocalePoolExact("deDE", "ambient", category)
+        return addon.ChooseText(pool, nil, demonName)
+    end
+    if addon.SelectPersonalOrStandard then
+        return addon.SelectPersonalOrStandard(personalText, standardText)
+    end
+    return personalText() or standardText()
 end
 
 local function SendAmbient(category)
