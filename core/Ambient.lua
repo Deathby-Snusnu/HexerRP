@@ -46,10 +46,22 @@ local function ForcedChannel(category)
 end
 
 function addon.BuildAmbient(category)
+    local demonName = addon.GetDemonName()
+    if type(addon.GetLocalizedPersonalText) == "function" then
+        local personal
+        if type(category) == "string" then
+            personal = addon.GetLocalizedPersonalText("AMBIENT_" .. category, nil, demonName)
+        end
+        -- Demonic categories retain their distinct voice/channel unless explicitly customized.
+        if not personal and (type(category) ~= "string" or not category:match("^DEMONIC_")) then
+            personal = addon.GetLocalizedPersonalText("AMBIENT_DEFAULT", nil, demonName)
+        end
+        if personal then return personal end
+    end
     local lang = addon.GetOutputLanguage()
     local pool = addon.GetLocalePoolExact(lang, "ambient", category)
         or addon.GetLocalePoolExact("deDE", "ambient", category)
-    return addon.ChooseText(pool, nil, addon.GetDemonName())
+    return addon.ChooseText(pool, nil, demonName)
 end
 
 local function SendAmbient(category)

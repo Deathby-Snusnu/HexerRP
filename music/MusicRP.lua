@@ -220,6 +220,11 @@ function addon.ChooseMusicText(key, targetName, demonName, race)
     if not addon.db or not addon.db.musicEnabled then return nil end
     local chance = addon.db.musicChance or 0
     if chance <= 0 or math.random(100) > chance then return nil end
+    -- Personal music is optional, uses the current character and locale, and obeys the same chance.
+    if type(key) == "string" and type(addon.GetLocalizedPersonalText) == "function" then
+        local personal = addon.GetLocalizedPersonalText("MUSIC_" .. key, targetName, demonName)
+        if personal then return personal end
+    end
     local ref = addon.musicRPReferences[key]
     if not ref and not addon.musicRPBonus.deDE[key] then return nil end
     if ref and ref.race and ref.race ~= race then return nil end
