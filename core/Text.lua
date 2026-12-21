@@ -7,6 +7,52 @@
 
 local _, addon = ...
 
+-- A missing/invalid setting keeps the historical personal-first behavior.
+function addon.GetPersonalTextChance()
+    local chance = type(addon.db) == "table" and addon.db.personalTextChance
+    if type(chance) ~= "number" or chance ~= chance or chance < 0 or chance > 100
+        or chance ~= math.floor(chance) then return 100 end
+    return chance
+end
+
+-- Selection only: never send chat, bypass a gate or change a pool.
+-- In mixed mode, an unavailable preferred source falls back to the other.
+function addon.SelectPersonalOrStandard(personal, standard)
+    local chance = addon.GetPersonalTextChance()
+    if chance == 0 then return standard() end
+    if chance == 100 or math.random(100) <= chance then
+        local line = personal()
+        if line then return line end
+        return standard()
+    end
+    local line = standard()
+    if line then return line end
+    return personal()
+end
+
+-- Multiword command leaves existing custom PERSONAL keys callable.
+function addon.HandlePersonalChanceCommand(command, argument, slash)
+    if command ~= "personal" then return false end
+    local op, value = (argument or ""):match("^%s*(%S*)%s*(.-)%s*$")
+    if op:lower() ~= "chance" then return false end
+    if type(addon.db) ~= "table" then return true end
+    local L = addon.Console.L
+    if value ~= "" then
+        local chance = tonumber(value)
+        if not chance or chance ~= chance or chance < 0 or chance > 100
+            or chance ~= math.floor(chance) then
+            addon.Notify(L("Benutzung: ", "Usage: ", "Utilisation : ") .. slash .. " personal chance 0-100", "error")
+            return true
+        end
+        addon.db.personalTextChance = chance
+    end
+    addon.Notify(string.format(L("Persönliche Textpriorität: %d%%", "Personal text priority: %d%%",
+        "Priorité des textes personnels : %d%%"), addon.GetPersonalTextChance()))
+    return true
+end
+
+
+
 -- Optional locale-specific, per-character overrides. Do not initialize,
 -- migrate or delete stored maps: missing/malformed values simply fall back.
 function addon.GetLocalizedPersonalTexts()
@@ -194,40 +240,45 @@ function addon.BuildText(key)
     local targetName = ResolveTargetName(key)
     local demonName = addon.GetDemonName()
     if DEMON_ONLY[key] and not demonName then return nil end
-    local localized = addon.GetLocalizedPersonalText(key, targetName, demonName)
-    if localized then return localized end
-    local personal = addon.db.personalTexts[key]
-    if personal then
-        local text = addon.ChooseText(personal, targetName, demonName)
-        if text then return text end
-    end
-    local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
-    -- MusicRP is optional and never supersedes valid personal text pools.
-    if addon.ChooseMusicText then
-        local musicText = addon.ChooseMusicText(key, targetName, demonName, race)
-        if musicText then return musicText end
-    end
-    -- UnitRace returns Scourge for Forsaken/Undead on classic clients.
-    -- Racial texts override only their defined spells; every missing or
-    -- currently unusable pool falls back to the general warlock texts.
-    local lang = addon.GetOutputLanguage()
-    local useRacialText = math.random(100) <= (addon.db and addon.db.racialTextChance or 40)
-    for _, selection in ipairs({
-        {lang, "racial", race},
-        {lang, "texts", nil},
-        {"deDE", "racial", race},
-        {"deDE", "texts", nil},
-    }) do
-        local pool
-        if selection[2] == "racial" and not useRacialText then
-            pool = nil
-        elseif selection[2] == "racial" then
-            pool = addon.GetLocalePoolExact(selection[1], selection[2], selection[3], key)
-        else
-            pool = addon.GetLocalePoolExact(selection[1], selection[2], key)
+    local function personalText()
+        local localized = addon.GetLocalizedPersonalText(key, targetName, demonName)
+        if localized then return localized end
+        local personal = addon.db.personalTexts[key]
+        if personal then
+            local text = addon.ChooseText(personal, targetName, demonName)
+            if text then return text end
         end
-        local text = addon.ChooseText(pool, targetName, demonName)
-        if text then return text end
     end
-    return nil
+    local function standardText()
+        local race = addon.GetPlayerRaceToken and addon.GetPlayerRaceToken() or select(2, UnitRace("player"))
+        -- The standard branch retains the existing optional MusicRP gate.
+        if addon.ChooseMusicText then
+            local musicText = addon.ChooseMusicText(key, targetName, demonName, race)
+            if musicText then return musicText end
+        end
+        -- UnitRace returns Scourge for Forsaken/Undead on classic clients.
+        -- Racial texts override only their defined spells; every missing or
+        -- currently unusable pool falls back to the general warlock texts.
+        local lang = addon.GetOutputLanguage()
+        local useRacialText = math.random(100) <= (addon.db and addon.db.racialTextChance or 40)
+        for _, selection in ipairs({
+            {lang, "racial", race},
+            {lang, "texts", nil},
+            {"deDE", "racial", race},
+            {"deDE", "texts", nil},
+        }) do
+            local pool
+            if selection[2] == "racial" and not useRacialText then
+                pool = nil
+            elseif selection[2] == "racial" then
+                pool = addon.GetLocalePoolExact(selection[1], selection[2], selection[3], key)
+            else
+                pool = addon.GetLocalePoolExact(selection[1], selection[2], key)
+            end
+            local text = addon.ChooseText(pool, targetName, demonName)
+            if text then return text end
+        end
+        return nil
+    end
+    return addon.SelectPersonalOrStandard(personalText, standardText)
 end

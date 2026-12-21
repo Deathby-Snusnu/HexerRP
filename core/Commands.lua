@@ -106,6 +106,7 @@ end
 local function ShowHelp()
     addon.Notify(L("HexerRP Befehle:", "HexerRP commands:", "Commandes HexerRP :"))
     addon.CommandHelp("/wrp")
+    addon.Notify("/wrp personal chance [0-100]")
     addon.Notify("/wrp help | /wrp list [racial|all] | /wrp status")
     addon.Notify(L("/wrp <schlüssel>", "/wrp <key>", "/wrp <clé>"))
     addon.Notify("/wrp language deDE|enUS|frFR")
@@ -287,6 +288,7 @@ local function HandleCommand(message)
     command = command and command:lower() or "help"
     argument = argument or ""
 
+    if addon.HandlePersonalChanceCommand and addon.HandlePersonalChanceCommand(command, argument, "/wrp") then return end
     if addon.HandleCommandQuery(command, argument, "/wrp") then return end
     if command == "help" or command == "?" then
         ShowHelp()

@@ -220,32 +220,40 @@ function addon.ChooseMusicText(key, targetName, demonName, race)
     if not addon.db or not addon.db.musicEnabled then return nil end
     local chance = addon.db.musicChance or 0
     if chance <= 0 or math.random(100) > chance then return nil end
-    -- Personal music is optional, uses the current character and locale, and obeys the same chance.
-    if type(key) == "string" and type(addon.GetLocalizedPersonalText) == "function" then
-        local personal = addon.GetLocalizedPersonalText("MUSIC_" .. key, targetName, demonName)
-        if personal then return personal end
-    end
-    local ref = addon.musicRPReferences[key]
-    if not ref and not addon.musicRPBonus.deDE[key] then return nil end
-    if ref and ref.race and ref.race ~= race then return nil end
-    local lang = addon.GetOutputLanguage()
-    local pools = {}
-    local function addPools(language)
-        local base = addon.musicRP[language] and addon.musicRP[language][key]
-        if base then pools[#pools+1] = base end
-        local extras = addon.musicRPBonus[language] and addon.musicRPBonus[language][key]
-        if extras then
-            for _, lines in ipairs(extras) do pools[#pools+1] = { gruppe = lines } end
+    local function personalText()
+        -- Personal music is optional, uses the current character and locale, and obeys the same chance.
+        if type(key) == "string" and type(addon.GetLocalizedPersonalText) == "function" then
+            local personal = addon.GetLocalizedPersonalText("MUSIC_" .. key, targetName, demonName)
+            if personal then return personal end
         end
     end
-    addPools(lang)
-    if #pools == 0 and lang ~= "deDE" then addPools("deDE") end
-    if #pools == 0 then return nil end
-    local start = math.random(#pools)
-    for offset = 0, #pools-1 do
-        local pool = pools[((start+offset-1)%#pools)+1]
-        local text = addon.ChooseText(pool, targetName, demonName)
-        if text then return text end
+    local function standardText()
+        local ref = addon.musicRPReferences[key]
+        if not ref and not addon.musicRPBonus.deDE[key] then return nil end
+        if ref and ref.race and ref.race ~= race then return nil end
+        local lang = addon.GetOutputLanguage()
+        local pools = {}
+        local function addPools(language)
+            local base = addon.musicRP[language] and addon.musicRP[language][key]
+            if base then pools[#pools+1] = base end
+            local extras = addon.musicRPBonus[language] and addon.musicRPBonus[language][key]
+            if extras then
+                for _, lines in ipairs(extras) do pools[#pools+1] = { gruppe = lines } end
+            end
+        end
+        addPools(lang)
+        if #pools == 0 and lang ~= "deDE" then addPools("deDE") end
+        if #pools == 0 then return nil end
+        local start = math.random(#pools)
+        for offset = 0, #pools-1 do
+            local pool = pools[((start+offset-1)%#pools)+1]
+            local text = addon.ChooseText(pool, targetName, demonName)
+            if text then return text end
+        end
+        return nil
     end
-    return nil
+    if addon.SelectPersonalOrStandard then
+        return addon.SelectPersonalOrStandard(personalText, standardText)
+    end
+    return personalText() or standardText()
 end
